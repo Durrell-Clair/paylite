@@ -1,0 +1,19 @@
+# .github/workflows/ci.yml
+name: ci
+on: [push, pull_request]
+jobs:
+  tests-et-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [gateway, auth, payments, billing, notification]
+    defaults:
+      run:
+        working-directory: services/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high   # échoue si faille "high" ou pire
+      - run: node --test                               # lance les tests (lanceur intégré à Node)

@@ -1,0 +1,9 @@
+# docker-compose.override.yml : développement et laboratoires (non commité dans Git).
+# Docker Compose le fusionne automatiquement avec docker-compose.yml.
+services:
+  payments:
+    ports:
+      - "3002:3002"                  # pour appeler /metrics et /debug/* depuis ta machine
+    restart: unless-stopped          # relance automatique après un plantage (laboratoire 4)
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=128"   # limite basse pour provoquer le plantage voulu

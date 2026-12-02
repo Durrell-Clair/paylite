@@ -1,0 +1,16 @@
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:                     # un dossier par service
+      - "/services/gateway"
+      - "/services/auth"
+      - "/services/payments"
+      - "/services/billing"
+      - "/services/notification"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
